@@ -1013,6 +1013,4 @@ def test_time_representation(model):
     assert datetime.datetime.fromisoformat(str(mdl_flat["roman.meta.file_date"]))
 
     # Ensure that file_date has the correct value
-    assert np.isclose(vst_time.value,
-                      Time(mdl_flat["roman.meta.file_date"]).mjd,
-                      atol = 10e-03)
+    assert vst_time.isot == mdl_flat["roman.meta.file_date"]
