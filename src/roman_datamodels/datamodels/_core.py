@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import abc
 import copy
-import datetime
 import functools
 import sys
 from pathlib import Path, PurePath
@@ -21,7 +20,6 @@ from typing import TYPE_CHECKING, ClassVar
 import asdf
 import numpy as np
 from asdf.exceptions import ValidationError
-from asdf.tags.core.ndarray import NDArrayType
 from asdf.util import NotSet
 from astropy.time import Time
 
@@ -517,17 +515,12 @@ class DataModel(abc.ABC):
             A flat dictionary representation of the model.
         """
 
-        def convert_val(val):
-            if isinstance(val, datetime.datetime):
-                return val.isoformat()
-            elif isinstance(val, Time):
-                return str(val)
-            return val
-
         return {
-            f"roman.{key}": convert_val(val)
-            for (key, val) in self.items()
-            if include_arrays or not isinstance(val, np.ndarray | NDArrayType)
+            f"roman.{key}": val
+            for key, val in self._instance.to_flat_dict(
+                include_arrays=include_arrays,
+                recursive=True,
+            ).items()
         }
 
     def items(self) -> Generator[tuple[str, Any], None, None]:

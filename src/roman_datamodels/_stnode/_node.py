@@ -140,7 +140,7 @@ class DNode(MutableMapping, _NodeMixin):
 
         yield from recurse(self)
 
-    def to_flat_dict(self, include_arrays: bool = True, recursive: bool = False) -> dict[str, Any]:
+    def to_flat_dict(self, include_arrays: bool = True, recursive: bool = True) -> dict[str, Any]:
         """
         The schema items as a flat dictionary
 
@@ -155,7 +155,7 @@ class DNode(MutableMapping, _NodeMixin):
         include_arrays :
             Whether to include array-like items in the flat dictionary, by default True
         recursive :
-            Whether to recursively include items from nested structures, by default False
+            Whether to recursively include items from nested structures, by default True
 
         Returns
         -------
