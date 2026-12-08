@@ -1,0 +1,1 @@
+Set the default recursion flag of the node version of to_flat_dict to match the model version.
