@@ -308,6 +308,15 @@ def test_to_flat_dict(include_arrays):
         assert "roman.data" not in model.to_flat_dict(include_arrays=False)
 
 
+def test_dnode_to_flat_dict_matches_model():
+    model = datamodels.ImageModel.create_fake_data()
+
+    model_dict = model.to_flat_dict(include_arrays=False)
+    node_dict = model._instance.to_flat_dict(include_arrays=False)
+
+    assert {key.removeprefix("roman."): value for key, value in model_dict.items()} == node_dict
+
+
 @pytest.mark.parametrize("model_class", (datamodels.ImageModel, datamodels.RampModel))
 def test_crds_parameters(model_class):
     # CRDS uses meta.exposure.start_time to compare to USEAFTER
