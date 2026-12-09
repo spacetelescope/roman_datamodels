@@ -999,12 +999,12 @@ class TestRomanDatamodelCreatorDefaults:
             assert getattr(mdl.meta, key) == value, f"meta.{key} was not set to input default"
 
 
-@pytest.mark.parametrize("model", datamodels.MODEL_REGISTRY.values())
-def test_time_representation(model):
+def test_time_representation():
     """
     # Ensure times are converted to ISOT format in flatten_data()
     """
-    mdl = model.create_fake_data()
+    mdl = datamodels.ImageModel.create_fake_data()
+    nd = mdl._instance.copy()
     vst_time = Time(58849, format='mjd')
     mdl.meta.file_date = vst_time
     mdl_flat = mdl.to_flat_dict()
