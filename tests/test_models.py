@@ -1005,7 +1005,7 @@ def test_time_representation():
     """
     # Create Model
     mdl = datamodels.ImageModel.create_fake_data()
-    # Create a copy of the underlying node for comparison
+    # Create Node
     nd = WfiImage.create_fake_data()
 
     vst_time = Time(58849, format='mjd')
