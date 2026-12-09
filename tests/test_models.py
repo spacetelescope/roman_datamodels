@@ -1,7 +1,7 @@
+import datetime
 import gc
 from contextlib import nullcontext
 from copy import deepcopy
-import datetime
 
 import asdf
 import numpy as np
@@ -1008,7 +1008,7 @@ def test_time_representation():
     # Create Node
     nd = WfiImage.create_fake_data()
 
-    vst_time = Time(58849, format='mjd')
+    vst_time = Time(58849, format="mjd")
 
     # Set the file_date to the test time and flatten
     mdl.meta.file_date = vst_time
@@ -1023,4 +1023,3 @@ def test_time_representation():
     # Ensure that file_date has the correct value
     assert vst_time.isot == mdl_flat["roman.meta.file_date"]
     assert vst_time.isot == nd_flat["meta.file_date"]
-
