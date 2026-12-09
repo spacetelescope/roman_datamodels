@@ -515,13 +515,6 @@ class DataModel(abc.ABC):
             A flat dictionary representation of the model.
         """
 
-        # def convert_val(val):
-        #     if isinstance(val, datetime.datetime):
-        #         return val.isoformat()
-        #     elif isinstance(val, Time):
-        #         return val.isot
-        #     return val
-
         return {
             f"roman.{key}": val
             for key, val in self._instance.to_flat_dict(

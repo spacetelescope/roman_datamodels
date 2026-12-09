@@ -1003,14 +1003,24 @@ def test_time_representation():
     """
     # Ensure times are converted to ISOT format in flatten_data()
     """
+    # Create Model
     mdl = datamodels.ImageModel.create_fake_data()
-    nd = mdl._instance.copy()
+    # Create a copy of the underlying node for comparison
+    nd = WfiImage.create_fake_data()
+
     vst_time = Time(58849, format='mjd')
+
+    # Set the file_date to the test time and flatten
     mdl.meta.file_date = vst_time
     mdl_flat = mdl.to_flat_dict()
+    nd.meta.file_date = vst_time
+    nd_flat = nd.to_flat_dict()
 
     # Test that file_date was converted to the correct format
     assert datetime.datetime.fromisoformat(str(mdl_flat["roman.meta.file_date"]))
+    assert datetime.datetime.fromisoformat(str(nd_flat["meta.file_date"]))
 
     # Ensure that file_date has the correct value
     assert vst_time.isot == mdl_flat["roman.meta.file_date"]
+    assert vst_time.isot == nd_flat["meta.file_date"]
+
