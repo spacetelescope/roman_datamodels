@@ -156,9 +156,9 @@ def test_core_schema(tmp_path):
         with pytest.raises(ValidationError):
             # See note above for explanation of why both
             # statements are included in the context here.
-            af.tree["roman"].meta.origin = "NOTSTSCI"
+            af.tree["roman"].meta.origin = "OriginValueThatIsTooLong"
             af.write_to(file_path)
-        af.tree["roman"].meta["origin"] = "NOTIPAC/SSC"
+        af.tree["roman"].meta["origin"] = "OriginValueThatIsTooLong"
         with pytest.raises(ValidationError):
             af.write_to(file_path)
         af.tree["roman"].meta.origin = "IPAC/SSC"
